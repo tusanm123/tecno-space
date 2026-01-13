@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title-tag">Cargando Tienda...</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#05070A',
+                            card: '#0F1218',
+                            primary: '#00F2FF', // Cian Eléctrico
+                            accent: '#7000FF',  // Morado Neón
+                            whatsapp: '#25D366'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #05070A; color: #E2E8F0; overflow-x: hidden; }
+        
+        /* Glassmorphism Header */
+        .glass-nav { 
+            background: rgba(5, 7, 10, 0.85); 
+            backdrop-filter: blur(15px); 
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1); 
+        }
+
+        /* Tarjetas con Efecto de Profundidad */
+        .product-card { 
+            background: linear-gradient(145deg, #0F1218 0%, #05070A 100%);
+            border: 1px solid rgba(255, 255, 255, 0.03); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .product-card:hover { 
+            transform: translateY(-12px) scale(1.02);
+            border-color: #00F2FF; 
+            box-shadow: 0 25px 50px -12px rgba(0, 242, 255, 0.3);
+        }
+
+        /* Degradado de Portada */
+        .hero-gradient { 
+            background: linear-gradient(to bottom, rgba(5, 7, 10, 0.2) 0%, rgba(5, 7, 10, 1) 100%); 
+        }
+
+        /* Animación de Pulso para WhatsApp */
+        .float-wa {
+            animation: pulse-wa 2s infinite;
+            z-index: 100;
+        }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #05070A; }
+        ::-webkit-scrollbar-thumb { background: #00F2FF; border-radius: 10px; }
+
+        .text-glow { text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Barra de Navegación -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-brand-primary to-brand-accent rounded-xl flex items-center justify-center text-black shadow-lg">
+                        <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter text-white uppercase" id="nav-logo">BRAND <span class="text-brand-primary">NAME</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#inicio" class="text-gray-400 hover:text-brand-primary transition-all text-[10px] font-bold uppercase tracking-[0.2em]">Inicio</a>
+                    <a href="#catalogo" class="text-gray-400 hover:text-brand-primary transition-all text-[10px] font-bold uppercase tracking-[0.2em]">Catálogo</a>
+                    <a href="https://wa.me/525615864343" target="_blank" class="bg-brand-primary text-black px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-all shadow-lg shadow-brand-primary/20">WhatsApp</a>
+                </div>
+
+                <button onclick="toggleMenu()" class="md:hidden text-brand-primary text-2xl">
+                    <i class="fas fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark px-6 pb-8 border-b border-brand-primary/10">
+            <a href="#inicio" onclick="toggleMenu()" class="block text-gray-300 py-4 font-bold border-b border-white/5 uppercase tracking-widest">Inicio</a>
+            <a href="#catalogo" onclick="toggleMenu()" class="block text-gray-300 py-4 font-bold border-b border-white/5 uppercase tracking-widest">Catálogo</a>
+            <a href="https://wa.me/525615864343" target="_blank" class="block bg-brand-primary text-black text-center py-4 rounded-xl font-black mt-6 uppercase tracking-widest">WhatsApp</a>
+        </div>
+    </nav>
+
+    <!-- Sección de Portada (Hero) -->
+    <header id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <!-- Portada solicitada -->
+            <img src="https://i.postimg.cc/14wss8qn/image.jpg" alt="Portada de la Tienda" class="w-full h-full object-cover opacity-40 scale-105">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center" data-aos="zoom-out" data-aos-duration="1500">
+            <div class="inline-block border border-brand-primary/30 px-4 py-1.5 rounded-full bg-brand-primary/5 text-brand-primary text-[9px] font-bold uppercase tracking-[0.4em] mb-8">
+                Tecnología de Próxima Generación
+            </div>
+            <h1 class="text-6xl md:text-9xl font-black text-white mb-6 leading-none tracking-tighter" id="hero-title">
+                BRAND <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent italic">NAME</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-400 mb-12 max-w-2xl mx-auto font-light leading-relaxed italic">
+                Descubre accesorios premium diseñados para elevar tu experiencia móvil al siguiente nivel.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#catalogo" class="px-12 py-5 bg-white text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-brand-primary transition-all duration-300 shadow-2xl">
+                    Explorar Catálogo
+                </a>
+                <div class="text-white/30 font-bold text-[10px] uppercase tracking-[0.5em] hidden sm:block">Calidad Certificada</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Catálogo de Productos -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 py-32">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8" data-aos="fade-up">
+            <div>
+                <span class="text-brand-primary font-black text-[10px] uppercase tracking-[0.5em] mb-4 block">Official Inventory</span>
+                <h2 class="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none">Nuestros <br><span class="italic text-gray-700">Productos</span></h2>
+            </div>
+            
+            <!-- Botones de Filtro -->
+            <div class="flex flex-wrap gap-2 bg-brand-card p-2 rounded-2xl border border-white/5">
+                <button onclick="filterProducts('todos')" class="filter-btn active px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest transition-all">Todos</button>
+                <button onclick="filterProducts('cargadores')" class="filter-btn px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest transition-all text-gray-500 hover:text-white">Cargadores</button>
+                <button onclick="filterProducts('audifonos')" class="filter-btn px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest transition-all text-gray-500 hover:text-white">Audio</button>
+            </div>
+        </div>
+
+        <!-- Rejilla de Productos -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Inyección vía JS -->
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer class="bg-black py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-16 items-center">
+            <div class="text-center md:text-left">
+                <span class="text-3xl font-black text-white italic uppercase tracking-tighter" id="footer-logo">BRAND NAME</span>
+                <p class="text-gray-600 mt-4 text-xs font-medium uppercase tracking-widest">Innovación en cada accesorio.</p>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-[9px] font-bold text-gray-500 uppercase tracking-[0.4em] mb-4">Línea Directa</p>
+                <p class="text-3xl font-black text-white text-glow tracking-tighter">56 1586 4343</p>
+            </div>
+
+            <div class="flex justify-center md:justify-end gap-6">
+                <div class="w-12 h-12 rounded-2xl border border-white/5 flex items-center justify-center text-gray-500 hover:text-brand-primary hover:border-brand-primary transition cursor-pointer">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="w-12 h-12 rounded-2xl border border-white/5 flex items-center justify-center text-gray-500 hover:text-brand-primary hover:border-brand-primary transition cursor-pointer">
+                    <i class="fab fa-tiktok"></i>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-20 text-[9px] text-gray-800 uppercase tracking-[0.8em]">
+            © 2026 Reservados todos los derechos
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/525615864343" target="_blank" class="float-wa fixed bottom-10 right-10 w-18 h-18 md:w-20 md:h-20 bg-brand-whatsapp rounded-3xl flex items-center justify-center text-white text-4xl shadow-2xl transition-transform hover:scale-110">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ==========================================
+        // CONFIGURACIÓN DE NOMBRE DE TIENDA
+        // ==========================================
+        const CONFIG = {
+            p1: "SMART",      // Palabra 1 (ej: ZONA)
+            p2: "HUB",       // Palabra 2 (ej: CELL)
+            whatsapp: "525615864343"
+        };
+
+        function aplicarIdentidad() {
+            const completo = `${CONFIG.p1} ${CONFIG.p2}`;
+            document.title = `${completo} | Tecnología Premium`;
+            document.getElementById('nav-logo').innerHTML = `${CONFIG.p1} <span class="text-brand-primary">${CONFIG.p2}</span>`;
+            document.getElementById('hero-title').innerHTML = `${CONFIG.p1} <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent italic">${CONFIG.p2}</span>`;
+            document.getElementById('footer-logo').innerText = completo;
+        }
+
+        // Base de Datos de Productos (IDs de PostImg)
+        const db = {
+            cargadores: ['xqG0hQS4', 'rzG83Tkq', 'mh3bJ4GJ', 'fk7wpshF', '3WjKVhTM', '5j5xTJVV'],
+            audifonos: ['1ft3qdks', 'Lqd9G8nK', 'w3x6CPTQ', 'pyV2w7XD', 'kDMn0ZXQ', 'rzy8BbFQ'],
+            cables: ['9r8zg2dW', 'GHhHjtyd', '56N6myC4', 'RNsqpm7N'],
+            baterias: ['dk5KQst0', 'XGs0Nj7J', '8JZVkpPW'],
+            bocinas: ['yJBqFgDm', 'WD7BSNZZ']
+        };
+
+        const descs = {
+            cargadores: { t: "Cargador Turbo v3", d: "Carga inteligente de alta velocidad." },
+            audifonos: { t: "Audio Pro Wireless", d: "Cancelación de ruido y bajos profundos." },
+            cables: { t: "Cable Data Reforzado", d: "Transmisión blindada de largo alcance." },
+            baterias: { t: "Power Bank Elite", d: "Reserva de energía de gran capacidad." },
+            bocinas: { t: "Speaker Bluetooth", d: "Potencia acústica en diseño compacto." }
+        };
+
+        const grid = document.getElementById('product-grid');
+
+        function render(filter = 'todos') {
+            grid.innerHTML = '';
+            let pool = [];
+            if(filter === 'todos') {
+                Object.keys(db).forEach(c => db[c].forEach(id => pool.push({id, c})));
+            } else {
+                db[filter].forEach(id => pool.push({id, c: filter}));
+            }
+
+            pool.forEach((item, i) => {
+                const info = descs[item.c];
+                const card = document.createElement('div');
+                card.className = 'product-card rounded-3xl overflow-hidden group';
+                card.setAttribute('data-aos', 'fade-up');
+                card.setAttribute('data-aos-delay', (i % 4) * 100);
+
+                card.innerHTML = `
+                    <div class="h-64 bg-black relative overflow-hidden">
+                        <img src="https://i.postimg.cc/${item.id}/image.jpg" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition duration-700" onerror="this.src='https://placehold.co/400?text=Tech'">
+                        <div class="absolute top-4 left-4 bg-brand-primary text-black text-[9px] font-black px-3 py-1 rounded-lg uppercase tracking-widest">Premium</div>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-[9px] text-brand-primary font-bold uppercase tracking-[0.4em] mb-2 block">${item.c}</span>
+                        <h3 class="text-xl font-black text-white uppercase tracking-tighter mb-2">${info.t}</h3>
+                        <p class="text-gray-500 text-xs font-medium mb-8 leading-relaxed">${info.d}</p>
+                        <a href="https://wa.me/${CONFIG.whatsapp}?text=Hola! Me interesa el producto ${info.t} (ID:${item.id}) visto en su web ${CONFIG.p1} ${CONFIG.p2}" target="_blank" 
+                           class="block w-full py-4 rounded-xl bg-white/5 border border-white/10 text-center text-[10px] font-black uppercase tracking-widest hover:bg-brand-primary hover:text-black transition-all duration-300">
+                            Consultar
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest transition-all text-gray-500 hover:text-white';
+            });
+            event.target.className = 'filter-btn active px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest transition-all bg-brand-primary text-black shadow-lg shadow-brand-primary/20';
+            render(cat);
+        }
+
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+        window.onload = () => {
+            aplicarIdentidad();
+            AOS.init({ once: true });
+            render();
+        };
+    </script>
+</body>
+      </html>
